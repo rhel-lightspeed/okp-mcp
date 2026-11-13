@@ -113,6 +113,7 @@ class ServerConfig(BaseSettings):
         cli_prog_name="okp-mcp",
         cli_hide_none_type=True,
         cli_kebab_case=True,
+        cli_implicit_flags="toggle",
         # Only parse CLI args when running okp-mcp from the command line,
         # not when importing the module.
         cli_parse_args=sys.argv[0].endswith("okp-mcp"),
