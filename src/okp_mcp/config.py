@@ -123,6 +123,10 @@ class ServerConfig(BaseSettings):
         default=Transport.streamable_http,
         description="Transport protocol",
     )
+    version: bool = Field(
+        default=False,
+        description="Show version information",
+    )
     host: str = Field(
         default="0.0.0.0",  # noqa: S104 — intentional for container networking
         description="Host to bind to for HTTP transports",
