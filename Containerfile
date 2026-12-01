@@ -1,5 +1,5 @@
 # Stage 1: Builder - Hummingbird Python 3.12 builder (has bash, dnf5, pip).
-FROM registry.access.redhat.com/hi/python:3.12-builder@sha256:ce4747fab51e38d38c44aecd9d2497239c04c696a97ae55097e5c57deb72d8c3 AS builder
+FROM registry.access.redhat.com/hi/python:3.12-builder@sha256:bd8d54c949a93242e73dbc3636bbdf91b2a62ef65e0ef2ac54d4acc2298c93f0 AS builder
 
 # Builder defaults to non-root (UID 65532); root is needed to create /opt and
 # install packages. This stage is ephemeral — only the venv is copied out.
@@ -37,7 +37,7 @@ RUN scripts/install-toolchain.sh
 RUN scripts/container-install.sh
 
 # Stage 2: Runtime - Hummingbird Python 3.12 distroless.
-FROM registry.access.redhat.com/hi/python:3.12@sha256:73f7e695d5078892861b47067a02b388111bb3009e325cbe8b934a85e0a9cba0 AS runtime
+FROM registry.access.redhat.com/hi/python:3.12@sha256:aae7408e1b9943915b4ca8af41eb2bcd5fd5a7fa077b4e7f90a33f2a31ecb799 AS runtime
 
 LABEL com.redhat.application=rhel-knowledge-bridge
 LABEL com.redhat.component=rhel-knowledge-bridge
