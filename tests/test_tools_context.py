@@ -323,6 +323,53 @@ def test_normalize_doc_id(doc_id: str, expected: str):
     assert _normalize_doc_id(doc_id) == expected
 
 
+@pytest.mark.parametrize(
+    ("doc_base_url", "doc_id", "expected"),
+    [
+        pytest.param(
+            "https://docs.example.com",
+            "https://docs.example.com/documentation/en-us/rhel/9/guide",
+            "/documentation/en-us/rhel/9/guide",
+            id="configured_host_stripped",
+        ),
+        pytest.param(
+            "https://docs.example.com",
+            "https://access.redhat.com/solutions/12345",
+            "/solutions/12345",
+            id="access_redhat_com_still_stripped",
+        ),
+        pytest.param(
+            "https://docs.example.com",
+            "https://docs.example.com.evil.tld/phish",
+            "https://docs.example.com.evil.tld/phish",
+            id="configured_lookalike_rejected",
+        ),
+        pytest.param(
+            "https://proxy.example.com/okp",
+            "https://proxy.example.com/okp/errata/RHSA-2024:1234/",
+            "/errata/RHSA-2024:1234/",
+            id="path_prefix_stripped",
+        ),
+        pytest.param(
+            "https://proxy.example.com/okp",
+            "https://proxy.example.com/okpx/solutions/1",
+            "https://proxy.example.com/okpx/solutions/1",
+            id="prefix_must_end_at_a_segment",
+        ),
+        pytest.param(
+            "https://proxy.example.com/okp",
+            "https://proxy.example.com/other/solutions/1",
+            "https://proxy.example.com/other/solutions/1",
+            id="path_outside_prefix_unchanged",
+        ),
+    ],
+)
+def test_normalize_doc_id_accepts_configured_doc_base_url(doc_base_url: str, doc_id: str, expected: str):
+    """Links the tools emit on a configured doc_base_url round-trip back to Solr paths."""
+    with patch("okp_mcp.tools.document.CONFIG", ServerConfig(doc_base_url=doc_base_url)):
+        assert _normalize_doc_id(doc_id) == expected
+
+
 # --- _escape_solr_phrase tests ---
 
 

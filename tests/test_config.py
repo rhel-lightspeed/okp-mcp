@@ -241,3 +241,39 @@ def test_html_mirror_url_opt_out():
 def test_html_mirror_url_unparseable_solr_url():
     """A solr_url with no host disables the lookup rather than building junk."""
     assert ServerConfig(solr_url="not-a-url").html_mirror_url == ""
+
+
+# --- doc_base_url ---
+
+
+def test_doc_base_url_defaults_to_access_redhat_com():
+    """Links keep pointing at access.redhat.com unless a deployment overrides it."""
+    assert ServerConfig().doc_base_url == "https://access.redhat.com"
+
+
+def test_doc_base_url_from_env_drops_trailing_slash():
+    """MCP_DOC_BASE_URL is read, and a trailing slash is dropped so links never get '//'."""
+    with patch.dict("os.environ", {"MCP_DOC_BASE_URL": "https://docs.example.com/"}):
+        config = ServerConfig()
+    assert config.doc_base_url == "https://docs.example.com"
+
+
+def test_doc_base_url_keeps_a_path_prefix():
+    """An OKP server published under a path prefix keeps that prefix in links."""
+    assert ServerConfig(doc_base_url="https://proxy.example.com/okp/").doc_base_url == "https://proxy.example.com/okp"
+
+
+@pytest.mark.parametrize(
+    "bad_value",
+    [
+        pytest.param("docs.example.com", id="no_scheme"),
+        pytest.param("ftp://docs.example.com", id="non_http_scheme"),
+        pytest.param("https://", id="no_host"),
+        pytest.param("https://docs.example.com/?a=1", id="query_string"),
+        pytest.param("https://docs.example.com/#top", id="fragment"),
+    ],
+)
+def test_doc_base_url_rejects_unusable_values(bad_value):
+    """A value no client could open as a link base fails at startup, not in every response."""
+    with pytest.raises(ValidationError, match="doc_base_url"):
+        ServerConfig(doc_base_url=bad_value)

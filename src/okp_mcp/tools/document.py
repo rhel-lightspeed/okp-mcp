@@ -9,6 +9,7 @@ import httpx
 
 from fastmcp import Context
 
+from okp_mcp.config import CONFIG
 from okp_mcp.content import _select_within_budget
 from okp_mcp.content import doc_uri
 from okp_mcp.content import format_sections
@@ -56,20 +57,44 @@ _DOCUMENTATION_MAX_SECTIONS = 3
 _DOCUMENTATION_PER_SECTION = 1000
 
 
+_ACCESS_HOST = "access.redhat.com"
+
+
+def _doc_url(doc: SolrDoc) -> str:
+    """Return the full link for a document on the configured ``doc_base_url``."""
+    return f"{CONFIG.doc_base_url}{doc_uri(doc)}"
+
+
 def _normalize_doc_id(doc_id: str) -> str:
-    """Strip the access.redhat.com URL prefix so full URLs work as Solr lookups.
+    """Strip a known URL prefix so full URLs work as Solr lookups.
 
     search_portal formats results with full URLs (e.g.
     ``https://access.redhat.com/documentation/...``) but Solr stores path-based
     IDs. LLMs naturally pass the visible URL to get_document, so this strips
     the prefix to recover the path.
 
+    Accepts links on access.redhat.com and on the configured ``doc_base_url``,
+    whose host the tools put in links when a disconnected deployment points them
+    at its own OKP web server. A path on ``doc_base_url`` is removed too, so a
+    server published under a prefix still round-trips.
+
     Uses proper URL parsing to reject lookalike domains (e.g.
     ``access.redhat.com.evil.tld``) and strip query/fragment parts.
     """
     parsed = urlsplit(doc_id)
-    if parsed.scheme in {"http", "https"} and parsed.netloc == "access.redhat.com":
+    if parsed.scheme not in {"http", "https"}:
+        return doc_id
+    if parsed.netloc == _ACCESS_HOST:
         return parsed.path or "/"
+
+    base = urlsplit(CONFIG.doc_base_url)
+    if parsed.netloc == base.netloc:
+        prefix = base.path.rstrip("/")
+        path = parsed.path or "/"
+        if not prefix:
+            return path
+        if path == prefix or path.startswith(f"{prefix}/"):
+            return path[len(prefix) :] or "/"
     return doc_id
 
 
@@ -114,7 +139,7 @@ def _format_metadata(doc: SolrDoc) -> str:
         result += f"\nProduct: {doc.product}"
     if doc.documentation_version:
         result += f" {doc.documentation_version}"
-    result += f"\nURL: https://access.redhat.com{doc_uri(doc)}"
+    result += f"\nURL: {_doc_url(doc)}"
 
     if doc.portal_synopsis:
         result += f"\n\nSynopsis: {doc.portal_synopsis}"
@@ -231,7 +256,7 @@ def _format_document_content(
     # from the real title rather than guessing at what the guide covers.
     if is_documentation and not query:
         DOCUMENT_NUDGE.inc()
-        listing = format_sections(doc, outline.sections, url=f"https://access.redhat.com{doc_uri(doc)}")
+        listing = format_sections(doc, outline.sections, url=_doc_url(doc))
         return listing + (
             "\n\nThis is a large documentation page. "
             "Pass a query to get_document to extract the most relevant passages."
