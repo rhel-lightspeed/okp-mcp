@@ -37,11 +37,11 @@ fi
 
 # Hermetic Konflux builds set PIP_FIND_LINKS / PIP_NO_INDEX in the build
 # environment so pip resolves from the prefetched offline mirror. Some prefetch
-# layouts also ship cachi2.env as a file; source it when present (harmless
+# layouts also ship prefetch.env as a file; source it when present (harmless
 # otherwise). Local builds have neither and resolve from PyPI.
-if [[ -f /cachi2/cachi2.env ]]; then
+if [[ -f /prefetch/prefetch.env ]]; then
     # shellcheck source=/dev/null
-    . /cachi2/cachi2.env
+    . /prefetch/prefetch.env
 fi
 
 # 1. Throwaway build venv: install the hatchling build backend so the okp_mcp

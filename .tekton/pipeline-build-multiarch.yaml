@@ -51,7 +51,7 @@ spec:
       default: "false"
 
     - name: prefetch-input
-      description: Build dependencies to be prefetched by Cachi2
+      description: Build dependencies to be prefetched by Hermeto
       type: string
       default: ""
 

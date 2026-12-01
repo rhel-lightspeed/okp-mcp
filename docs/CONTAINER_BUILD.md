@@ -57,8 +57,8 @@ uv.lock (single source of truth)
   │
   ▼
 Hermeto prefetch-dependencies task
-  │  Downloads all pip sdists + RPMs into /cachi2/output/
-  │  Writes /cachi2/cachi2.env (sets PIP_FIND_LINKS, PIP_NO_INDEX)
+  │  Downloads all pip sdists + RPMs into /prefetch/output/
+  │  Writes /prefetch/prefetch.env (sets PIP_FIND_LINKS, PIP_NO_INDEX)
   │  Injects file:// yum repo into /etc/yum.repos.d/
   │
   ▼
@@ -66,7 +66,7 @@ Containerfile (--network none)
   ├─ scripts/install-toolchain.sh
   │    └─ Detects Hermeto-injected repo, runs dnf --disablerepo='*' --enablerepo=<hermeto-repo>
   └─ scripts/container-install.sh
-       ├─ Sources /cachi2/cachi2.env → pip resolves from offline mirror
+       ├─ Sources /prefetch/prefetch.env → pip resolves from offline mirror
        ├─ venv /opt/.venvs/build  ← pip install --no-binary=:all: --require-hashes
        │    └─ -r requirements-build-all.txt -r requirements-build-pypi.txt
        ├─ pip wheel --no-build-isolation --no-deps . (builds okp_mcp from source)
@@ -136,7 +136,7 @@ make rpm-lock   # resolves RPM tree against builder image, writes rpms.lock.yaml
 
 | Script | Purpose |
 |--------|---------|
-| `scripts/container-install.sh` | Shared install logic: build venv → wheel → app venv → smoke test. Branches on `BUILD_FROM_SOURCE` and `/cachi2/cachi2.env`. |
+| `scripts/container-install.sh` | Shared install logic: build venv → wheel → app venv → smoke test. Branches on `BUILD_FROM_SOURCE` and `/prefetch/prefetch.env`. |
 | `scripts/install-toolchain.sh` | Installs gcc, rust, cargo, openssl-devel, etc. Skipped when `BUILD_FROM_SOURCE=0`. Handles hermetic vs network RPM repos. |
 | `scripts/konflux_requirements.py` | Regenerates all `.konflux/requirements*.txt` from `uv.lock`. Handles win32 pruning, uv-build pin, proxy-missing split. |
 | `scripts/test-container-startup.sh` | CI smoke test: starts container, waits for healthcheck, stops. |
@@ -171,8 +171,8 @@ The full hermetic build (network-off container build against prefetched deps) ca
 ```bash
 make hermeto-prefetch
 buildah build --network=none \
-  --volume .hermeto-out:/cachi2/output:z \
-  --volume .hermeto-out/cachi2.env:/cachi2/cachi2.env:z \
+  --volume .hermeto-out:/prefetch/output:z \
+  --volume .hermeto-out/prefetch.env:/prefetch/prefetch.env:z \
   .
 ```
 
