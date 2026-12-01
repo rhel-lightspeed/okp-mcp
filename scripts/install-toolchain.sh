@@ -25,9 +25,9 @@ fi
 
 dnf_args=(--allowerasing)
 
-if [[ -f /cachi2/cachi2.env ]]; then
+if [[ -f /prefetch/prefetch.env ]]; then
     # Find the Hermeto-injected repo (name varies); disable all others.
-    hermeto_repo=$(grep -lm1 'file:///cachi2' /etc/yum.repos.d/*.repo 2>/dev/null | head -1)
+    hermeto_repo=$(grep -lm1 'file:///prefetch' /etc/yum.repos.d/*.repo 2>/dev/null | head -1)
     if [[ -n "$hermeto_repo" ]]; then
         repo_id=$(sed -n 's/^\[\([^]]*\)\].*/\1/p' "$hermeto_repo" | head -1)
         dnf_args+=(--disablerepo='*' --enablerepo="$repo_id")

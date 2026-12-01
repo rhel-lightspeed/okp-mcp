@@ -242,7 +242,7 @@ matched the public docs.redhat.com fragments 45 of 45.
 | Update Python dependencies | `pyproject.toml`, `uv.lock`, `.konflux/` | See [docs/UPDATING_REQUIREMENTS.md](docs/UPDATING_REQUIREMENTS.md); `make freeze` is the preferred single command |
 | Change hermetic build deps | `scripts/konflux_requirements.py`, `.konflux/` | Regenerate with `make konflux-requirements` after a `uv.lock`/build-system change; CI gates drift |
 | Change RPM toolchain deps | `rpms.in.yaml`, `scripts/install-toolchain.sh` | Edit `rpms.in.yaml`, run `make rpm-lock`, update `install-toolchain.sh` if package list changed |
-| Change container install logic | `scripts/container-install.sh`, `Containerfile` | Build venv → wheel → app venv; branches on `BUILD_FROM_SOURCE` and `/cachi2/cachi2.env` |
+| Change container install logic | `scripts/container-install.sh`, `Containerfile` | Build venv → wheel → app venv; branches on `BUILD_FROM_SOURCE` and `/prefetch/prefetch.env` |
 | Toggle hermetic build | `.tekton/pull_request.yaml`, `.tekton/push.yaml` | `hermetic` + `prefetch-input` params; pipeline already wires `prefetch-dependencies` |
 | Modify CI/CD workflows | `.github/workflows/` | `ci.yml` (test+container), `manifests.yml` (hermetic drift), `functional.yml` (Solr integration), `scorecard.yml` (OpenSSF) |
 | Solr schema reference | `docs/SOLR_EXPLORATION.md` | Historical: original redhat-okp container schema map |
@@ -428,7 +428,7 @@ Quick reference:
 - Single `Containerfile`, multi-stage on Hummingbird images (builder + distroless runtime), both pinned to digests
 - `BUILD_FROM_SOURCE=1` (default): compiles all wheels from source (Konflux production). `BUILD_FROM_SOURCE=0`: prebuilt manylinux wheels (GitHub Actions CI)
 - Build logic lives in `scripts/container-install.sh` and `scripts/install-toolchain.sh`
-- Hermetic builds are **enabled** — Hermeto prefetches pip sdists + RPMs; `container-install.sh` detects `/cachi2/cachi2.env` and resolves offline
+- Hermetic builds are **enabled** — Hermeto prefetches pip sdists + RPMs; `container-install.sh` detects `/prefetch/prefetch.env` and resolves offline
 - `uv.lock` is the single source of truth; `.konflux/requirements*.txt` + `rpms.lock.yaml` are generated artifacts
 - Regenerate after dep changes: `make konflux-requirements` (Python), `make rpm-lock` (RPMs)
 - Reproduce hermetic prefetch locally: `make hermeto-prefetch`
