@@ -63,7 +63,6 @@ def initialize_error_reporting(config: ServerConfig) -> None:
         sentry_sdk.init(
             dsn=glitchtip_dsn,
             release=release,
-            send_default_pii=False,
             traces_sample_rate=0.0,
             before_send=_before_send,
         )
