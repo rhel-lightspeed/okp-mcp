@@ -60,13 +60,13 @@ arches:
     name: gcc-c++
     evr: 16.2.1-3.3.hum1
     sourcerpm: gcc-16.2.1-3.3.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/g/glibc-devel-2.43-9.5.hum1.aarch64.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/g/glibc-devel-2.43-9.7.hum1.aarch64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 667299
-    checksum: sha256:2115e9db8e1aa8bb6878e45789af7817d553064d2588f907a0f4e4507c30d0d5
+    size: 667307
+    checksum: sha256:37c54808a3f87f7e99868566d827533648dc79964a2ca4cf38bc0a46434e8fa3
     name: glibc-devel
-    evr: 2.43-9.5.hum1
-    sourcerpm: glibc-2.43-9.5.hum1.src.rpm
+    evr: 2.43-9.7.hum1
+    sourcerpm: glibc-2.43-9.7.hum1.src.rpm
   - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/g/gmp-6.3.0-6.1.hum1.aarch64.rpm
     repoid: public-hummingbird-x86_64-rpms
     size: 284089
@@ -228,13 +228,13 @@ arches:
     name: pkgconf-pkg-config
     evr: 2.5.1-2.1.hum1
     sourcerpm: pkgconf-2.5.1-2.1.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/p/python3.12-devel-3.12.16-2.4.hum1.aarch64.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/p/python3.12-devel-3.12.16-2.5.hum1.aarch64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 338648
-    checksum: sha256:47cb3638390629dde63cddc557e981d0f0f357f3bec9634a563a7c9a3e846545
+    size: 338632
+    checksum: sha256:5fb5d1a800c3090923553b95e56510ad4654b8a3f3a692246cbe7be50c5a243d
     name: python3.12-devel
-    evr: 3.12.16-2.4.hum1
-    sourcerpm: python3.12-3.12.16-2.4.hum1.src.rpm
+    evr: 3.12.16-2.5.hum1
+    sourcerpm: python3.12-3.12.16-2.5.hum1.src.rpm
   - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/r/rust-1.100.1-1.hum1.aarch64.rpm
     repoid: public-hummingbird-x86_64-rpms
     size: 31258605
@@ -309,13 +309,13 @@ arches:
     name: gcc-c++
     evr: 16.2.1-3.3.hum1
     sourcerpm: gcc-16.2.1-3.3.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/g/glibc-devel-2.43-9.5.hum1.x86_64.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/g/glibc-devel-2.43-9.7.hum1.x86_64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 675579
-    checksum: sha256:3f8e584ea9d0b7124e250c30782b7708f838e0c4c14d8a192e3e3e2522cb9768
+    size: 675627
+    checksum: sha256:3b22f5dd827a548e31be15d2771aa98d5b341322973a8fa8d970a34c59da39e3
     name: glibc-devel
-    evr: 2.43-9.5.hum1
-    sourcerpm: glibc-2.43-9.5.hum1.src.rpm
+    evr: 2.43-9.7.hum1
+    sourcerpm: glibc-2.43-9.7.hum1.src.rpm
   - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/g/gmp-6.3.0-6.1.hum1.x86_64.rpm
     repoid: public-hummingbird-x86_64-rpms
     size: 336393
@@ -463,13 +463,13 @@ arches:
     name: pkgconf-pkg-config
     evr: 2.5.1-2.1.hum1
     sourcerpm: pkgconf-2.5.1-2.1.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/p/python3.12-devel-3.12.16-2.4.hum1.x86_64.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/p/python3.12-devel-3.12.16-2.5.hum1.x86_64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 338866
-    checksum: sha256:b5d3d1e4f0ab01dde17646b980074b92f316afa17a999901c140ef3d32160a3b
+    size: 338850
+    checksum: sha256:e1f341fd40cab286660ebff8ae62310eedaaa7e4b0a827b81311e70ba550155d
     name: python3.12-devel
-    evr: 3.12.16-2.4.hum1
-    sourcerpm: python3.12-3.12.16-2.4.hum1.src.rpm
+    evr: 3.12.16-2.5.hum1
+    sourcerpm: python3.12-3.12.16-2.5.hum1.src.rpm
   - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/r/rust-1.100.1-1.hum1.x86_64.rpm
     repoid: public-hummingbird-x86_64-rpms
     size: 33459530
