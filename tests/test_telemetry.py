@@ -43,7 +43,6 @@ def test_initialize_error_reporting_uses_configured_dsn():
     sentry_init.assert_called_once_with(
         dsn="https://glitchtip.example.com/1",
         release="okp-mcp@1.2.3+abc123",
-        send_default_pii=False,
         traces_sample_rate=0.0,
         before_send=_before_send,
     )
