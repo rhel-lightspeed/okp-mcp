@@ -362,6 +362,30 @@ def test_normalize_doc_id(doc_id: str, expected: str):
             "https://proxy.example.com/other/solutions/1",
             id="path_outside_prefix_unchanged",
         ),
+        pytest.param(
+            "https://docs.example.com",
+            "https://docs.example.com:443/solutions/1",
+            "/solutions/1",
+            id="explicit_default_port_matches",
+        ),
+        pytest.param(
+            "https://docs.example.com:8443",
+            "https://docs.example.com:8443/solutions/1",
+            "/solutions/1",
+            id="custom_port_matches",
+        ),
+        pytest.param(
+            "https://docs.example.com:8443",
+            "https://docs.example.com/solutions/1",
+            "https://docs.example.com/solutions/1",
+            id="wrong_port_unchanged",
+        ),
+        pytest.param(
+            "https://docs.example.com",
+            "https://docs.example.com:notaport/solutions/1",
+            "https://docs.example.com:notaport/solutions/1",
+            id="malformed_port_unchanged",
+        ),
     ],
 )
 def test_normalize_doc_id_accepts_configured_doc_base_url(doc_base_url: str, doc_id: str, expected: str):

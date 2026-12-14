@@ -248,19 +248,21 @@ def test_html_mirror_url_unparseable_solr_url():
 
 def test_doc_base_url_defaults_to_access_redhat_com():
     """Links keep pointing at access.redhat.com unless a deployment overrides it."""
-    assert ServerConfig().doc_base_url == "https://access.redhat.com"
+    assert str(ServerConfig().doc_base_url) == "https://access.redhat.com"
 
 
 def test_doc_base_url_from_env_drops_trailing_slash():
     """MCP_DOC_BASE_URL is read, and a trailing slash is dropped so links never get '//'."""
     with patch.dict("os.environ", {"MCP_DOC_BASE_URL": "https://docs.example.com/"}):
         config = ServerConfig()
-    assert config.doc_base_url == "https://docs.example.com"
+    assert str(config.doc_base_url) == "https://docs.example.com"
 
 
 def test_doc_base_url_keeps_a_path_prefix():
     """An OKP server published under a path prefix keeps that prefix in links."""
-    assert ServerConfig(doc_base_url="https://proxy.example.com/okp/").doc_base_url == "https://proxy.example.com/okp"
+    assert (
+        str(ServerConfig(doc_base_url="https://proxy.example.com/okp/").doc_base_url) == "https://proxy.example.com/okp"
+    )
 
 
 @pytest.mark.parametrize(

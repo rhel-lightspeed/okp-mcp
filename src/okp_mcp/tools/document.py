@@ -3,12 +3,14 @@
 import logging
 import time
 
+from urllib.parse import SplitResult
 from urllib.parse import urlsplit
 
 import httpx
 
 from fastmcp import Context
 
+from okp_mcp.config import ACCESS_REDHAT_HOST
 from okp_mcp.config import CONFIG
 from okp_mcp.content import _select_within_budget
 from okp_mcp.content import doc_uri
@@ -57,12 +59,36 @@ _DOCUMENTATION_MAX_SECTIONS = 3
 _DOCUMENTATION_PER_SECTION = 1000
 
 
-_ACCESS_HOST = "access.redhat.com"
+_DEFAULT_PORTS = {"http": 80, "https": 443}
 
 
 def _doc_url(doc: SolrDoc) -> str:
     """Return the full link for a document on the configured ``doc_base_url``."""
     return f"{CONFIG.doc_base_url}{doc_uri(doc)}"
+
+
+def _on_doc_base_host(parsed: SplitResult) -> bool:
+    """Return whether a parsed link is on the host and port of ``doc_base_url``.
+
+    ``HttpUrl`` fills in the scheme's default port, while a link usually omits it,
+    so an absent port is compared as the default rather than as a mismatch.
+    """
+    base = CONFIG.doc_base_url
+    try:
+        port = parsed.port or _DEFAULT_PORTS[parsed.scheme]
+    except ValueError:  # malformed port in the caller's link
+        return False
+    return parsed.hostname == base.host and port == base.port
+
+
+def _strip_base_path(path: str) -> str | None:
+    """Remove ``doc_base_url``'s path prefix, or return None if the path is outside it."""
+    prefix = CONFIG.doc_base_url.path or ""
+    if not prefix:
+        return path
+    if path == prefix or path.startswith(f"{prefix}/"):
+        return path[len(prefix) :] or "/"
+    return None
 
 
 def _normalize_doc_id(doc_id: str) -> str:
@@ -82,19 +108,14 @@ def _normalize_doc_id(doc_id: str) -> str:
     ``access.redhat.com.evil.tld``) and strip query/fragment parts.
     """
     parsed = urlsplit(doc_id)
-    if parsed.scheme not in {"http", "https"}:
+    if parsed.scheme not in _DEFAULT_PORTS:
         return doc_id
-    if parsed.netloc == _ACCESS_HOST:
+    if parsed.netloc == ACCESS_REDHAT_HOST:
         return parsed.path or "/"
-
-    base = urlsplit(CONFIG.doc_base_url)
-    if parsed.netloc == base.netloc:
-        prefix = base.path.rstrip("/")
-        path = parsed.path or "/"
-        if not prefix:
-            return path
-        if path == prefix or path.startswith(f"{prefix}/"):
-            return path[len(prefix) :] or "/"
+    if _on_doc_base_host(parsed):
+        stripped = _strip_base_path(parsed.path or "/")
+        if stripped is not None:
+            return stripped
     return doc_id
 
 
