@@ -187,8 +187,6 @@ def _build_deprecation_query(cleaned_query: str) -> dict:
 # that lack highlight matches, inflating the tool response token count.
 _FALLBACK_MAX_CHARS = 400
 
-_ACCESS_BASE_URL = "https://access.redhat.com"
-
 
 def _resolve_title(doc: SolrDoc) -> str:
     """Pick the best available title for a Solr document.
@@ -207,14 +205,14 @@ def _resolve_title(doc: SolrDoc) -> str:
 
 
 def _build_doc_url(doc: SolrDoc) -> str:
-    """Build a full access.redhat.com URL for a Solr document."""
+    """Build a full URL for a Solr document on the configured ``doc_base_url``."""
     uri = doc_uri(doc)
     if not uri:
         return ""
     # doc_uri returns paths like /documentation/... or /security/cve/...
     if uri.startswith("http"):
         return uri
-    return f"{_ACCESS_BASE_URL}{uri}"
+    return f"{CONFIG.doc_base_url}{uri}"
 
 
 def _fallback_cve(doc: SolrDoc) -> str:
