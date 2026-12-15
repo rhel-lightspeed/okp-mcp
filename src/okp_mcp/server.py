@@ -4,7 +4,7 @@
 
 import logging
 
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 
@@ -36,7 +36,7 @@ class AppContext:
 
 
 @asynccontextmanager
-async def _app_lifespan(server: FastMCP) -> AsyncIterator[dict[str, AppContext]]:
+async def _app_lifespan(server: FastMCP) -> AsyncGenerator[dict[str, AppContext]]:
     """Manage app lifecycle resources for tool execution."""
     solr_endpoint = CONFIG.solr_endpoint
     max_response_chars = CONFIG.max_response_chars
