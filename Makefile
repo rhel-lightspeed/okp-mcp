@@ -6,7 +6,7 @@ ifeq ($(OS), Darwin)
 endif
 
 CONTAINER_RUNTIME ?= $(shell type -P $(CONTAINER_RUNTIMES) | head -n 1)
-RLP_VERSION = 0.30.1
+RLP_VERSION = 0.31.0
 RLP_IMAGE ?= rpm-lockfile-prototype:$(RLP_VERSION)
 BUILDER ?= $(shell awk '/^FROM /{print $$2; exit}' Containerfile)
 
@@ -68,6 +68,12 @@ hermeto-prefetch:
 	  $(HERMETO_IMAGE) fetch-deps \
 	  --source . --output ./.hermeto-out \
 	  '[{"type": "pip", "path": ".", "requirements_files": [".konflux/requirements.txt"], "requirements_build_files": [".konflux/hermeto/build.txt", ".konflux/hermeto/build-pypi.txt"]}, {"type": "rpm", "path": "."}]'
+
+hermeto-generate-env:
+	@$(CONTAINER_RUNTIME) run --rm \
+	  -v "$$(pwd):$$(pwd):z" \
+	  -w "$$(pwd)" \
+	  $(HERMETO_IMAGE) generate-env ./.hermeto-out -o ./.hermeto-out/prefetch.env --for-output-dir /prefetch/
 
 hermeto-clean:
 	rm -rf .hermeto-out/
