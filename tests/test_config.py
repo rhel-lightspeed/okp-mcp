@@ -1,9 +1,8 @@
 """Tests for ServerConfig settings loading and validation."""
 
-from unittest.mock import patch
-
 import pytest
 
+from pydantic import SecretStr
 from pydantic import ValidationError
 from pydantic_settings import CliApp
 
@@ -39,25 +38,24 @@ def test_invalid_transport_rejected():
         CliApp.run(ServerConfig, cli_args=["--transport", "websocket"])
 
 
-def test_env_var_loading():
+def test_env_var_loading(mocker):
     """Settings are populated from MCP_* environment variables."""
-    with patch.dict(
+    mocker.patch.dict(
         "os.environ",
         {"MCP_TRANSPORT": "sse", "MCP_HOST": "127.0.0.1", "MCP_PORT": "9090"},
-    ):
-        config = ServerConfig()
+    )
+    config = ServerConfig()
 
     assert config.transport == "sse"
     assert config.host == "127.0.0.1"
     assert config.port == 9090
 
 
-def test_env_var_invalid_transport():
+def test_env_var_invalid_transport(mocker):
     """Invalid transport from env var raises ValidationError."""
-    with (
-        patch.dict("os.environ", {"MCP_TRANSPORT": "websocket"}),
-        pytest.raises(ValidationError, match="transport"),
-    ):
+    mocker.patch.dict("os.environ", {"MCP_TRANSPORT": "websocket"})
+
+    with pytest.raises(ValidationError, match="transport"):
         ServerConfig()
 
 
@@ -84,29 +82,29 @@ def test_cli_args_via_cli_app():
     assert config.glitchtip_dsn.get_secret_value() == "https://example.com/1"
 
 
-def test_cli_overrides_env_var():
+def test_cli_overrides_env_var(mocker):
     """CLI arguments take precedence over environment variables."""
-    with patch.dict("os.environ", {"MCP_TRANSPORT": "streamable-http"}):
-        config = CliApp.run(
-            ServerConfig,
-            cli_args=["--transport", "sse"],
-        )
+    mocker.patch.dict("os.environ", {"MCP_TRANSPORT": "streamable-http"})
+    config = CliApp.run(
+        ServerConfig,
+        cli_args=["--transport", "sse"],
+    )
 
     assert config.transport == "sse"
 
 
-def test_env_var_overrides_default():
+def test_env_var_overrides_default(mocker):
     """Environment variables take precedence over field defaults."""
-    with patch.dict("os.environ", {"MCP_PORT": "9999"}):
-        config = ServerConfig()
+    mocker.patch.dict("os.environ", {"MCP_PORT": "9999"})
+    config = ServerConfig()
 
     assert config.port == 9999
 
 
-def test_glitchtip_dsn_from_env():
+def test_glitchtip_dsn_from_env(mocker):
     """MCP_GLITCHTIP_DSN env var configures exception reporting."""
-    with patch.dict("os.environ", {"MCP_GLITCHTIP_DSN": "https://glitchtip.example.com/1"}):
-        config = ServerConfig()
+    mocker.patch.dict("os.environ", {"MCP_GLITCHTIP_DSN": "https://glitchtip.example.com/1"})
+    config = ServerConfig()
 
     assert config.glitchtip_dsn is not None
     assert config.glitchtip_dsn.get_secret_value() == "https://glitchtip.example.com/1"
@@ -114,16 +112,16 @@ def test_glitchtip_dsn_from_env():
 
 def test_glitchtip_dsn_is_masked_in_config_repr():
     """Configured GlitchTip DSNs are masked when config objects are represented."""
-    config = ServerConfig(glitchtip_dsn="https://glitchtip.example.com/1")
+    config = ServerConfig(glitchtip_dsn=SecretStr("https://glitchtip.example.com/1"))
 
     assert "https://glitchtip.example.com/1" not in repr(config)
     assert "**********" in repr(config)
 
 
-def test_port_type_coercion():
+def test_port_type_coercion(mocker):
     """Port value from env var string is coerced to int."""
-    with patch.dict("os.environ", {"MCP_PORT": "4000"}):
-        config = ServerConfig()
+    mocker.patch.dict("os.environ", {"MCP_PORT": "4000"})
+    config = ServerConfig()
 
     assert config.port == 4000
     assert isinstance(config.port, int)
@@ -144,10 +142,10 @@ def test_solr_endpoint_derived_from_url(solr_url, expected_endpoint):
     assert config.solr_endpoint == expected_endpoint
 
 
-def test_solr_url_from_env():
+def test_solr_url_from_env(mocker):
     """MCP_SOLR_URL env var populates solr_url and solr_endpoint."""
-    with patch.dict("os.environ", {"MCP_SOLR_URL": "http://remote:1234"}):
-        config = ServerConfig()
+    mocker.patch.dict("os.environ", {"MCP_SOLR_URL": "http://remote:1234"})
+    config = ServerConfig()
 
     assert config.solr_url == "http://remote:1234"
     assert config.solr_endpoint == "http://remote:1234/solr/portal/select"
@@ -159,10 +157,10 @@ def test_max_response_chars_default():
     assert config.max_response_chars == 30_000
 
 
-def test_max_response_chars_env_override():
+def test_max_response_chars_env_override(mocker):
     """MCP_MAX_RESPONSE_CHARS environment variable overrides the default."""
-    with patch.dict("os.environ", {"MCP_MAX_RESPONSE_CHARS": "20000"}):
-        config = ServerConfig()
+    mocker.patch.dict("os.environ", {"MCP_MAX_RESPONSE_CHARS": "20000"})
+    config = ServerConfig()
     assert config.max_response_chars == 20_000
 
 
@@ -182,16 +180,16 @@ def test_stateless_http_defaults_to_true():
     assert config.stateless_http is True
 
 
-def test_stateless_http_disable_via_env_var():
+def test_stateless_http_disable_via_env_var(mocker):
     """MCP_STATELESS_HTTP=false env var disables stateless mode."""
-    with patch.dict("os.environ", {"MCP_STATELESS_HTTP": "false"}):
-        config = ServerConfig()
+    mocker.patch.dict("os.environ", {"MCP_STATELESS_HTTP": "false"})
+    config = ServerConfig()
     assert config.stateless_http is False
 
 
 def test_stateless_http_from_cli():
-    """--stateless-http CLI argument controls stateless mode."""
-    config = CliApp.run(ServerConfig, cli_args=["--stateless-http", "false"])
+    """--no-stateless-http disables stateless mode."""
+    config = CliApp.run(ServerConfig, cli_args=["--no-stateless-http"])
     assert config.stateless_http is False
 
 
