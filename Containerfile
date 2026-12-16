@@ -39,6 +39,11 @@ RUN scripts/container-install.sh
 # Stage 2: Runtime - Hummingbird Python 3.12 distroless.
 FROM registry.access.redhat.com/hi/python:3.12@sha256:44210ee223a41f27b8ec2e57ce0a3ba4d630160519e2c5c2a7a7acbebd6fd7f2 AS runtime
 
+ARG VERSION=1.0.3.dev187+g7c275d2be.d20261216
+ARG PSEUDO_VERSION=1.0.3.dev187
+ARG BASE_VERSION=1.0.3
+ARG LATEST=devel
+
 LABEL com.redhat.application=rhel-knowledge-bridge
 LABEL com.redhat.component=rhel-knowledge-bridge
 LABEL description="Red Hat Offline Knowledge Portal"
@@ -48,8 +53,11 @@ LABEL io.k8s.display-name="RHEL Offline Knowledge Portal MCP server"
 LABEL io.openshift.tags="rhel,knowledge-portal,mcp"
 LABEL name="rhel-cla/rhel-knowledge-bridge-rhel10"
 LABEL cpe="cpe:/a:redhat:rhel_cla:1.0::el10"
-LABEL release="1.0"
-LABEL version=1.0
+LABEL release=${PSEUDO_VERSION}
+LABEL version=${VERSION}
+LABEL pseudo_version=${PSEUDO_VERSION}
+LABEL base_version=${BASEVERSION}
+LABEL latest=${LATEST}
 LABEL url="https://github.com/rhel-lightspeed/okp-mcp"
 LABEL vendor="Red Hat, Inc."
 LABEL summary="Red Hat Offline Knowledge Portal"
