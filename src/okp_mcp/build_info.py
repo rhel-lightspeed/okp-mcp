@@ -4,7 +4,6 @@ import logging
 import os
 import subprocess
 
-from importlib.metadata import version
 from pathlib import Path
 
 
@@ -62,8 +61,3 @@ def get_commit_sha() -> str:
         logger.warning(f"No commit sha found in {commit_sha_file}. Using commit value: {commit_sha}")
 
     return commit_sha
-
-
-def get_package_version() -> str:
-    """Return the installed package version from distribution metadata."""
-    return version("okp-mcp")

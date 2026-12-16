@@ -9,8 +9,8 @@ import sentry_sdk
 
 from sentry_sdk.utils import BadDsn
 
+from okp_mcp import __version__
 from okp_mcp.build_info import get_commit_sha
-from okp_mcp.build_info import get_package_version
 from okp_mcp.config import ServerConfig
 
 
@@ -57,7 +57,7 @@ def initialize_error_reporting(config: ServerConfig) -> None:
         logger.debug("GlitchTip DSN is not configured; exception reporting is disabled")
         return
 
-    release = f"okp-mcp@{get_package_version()}+{get_commit_sha()}"
+    release = f"okp-mcp@{__version__}+{get_commit_sha()}"
     logger.info("GlitchTip DSN found; enabling exception reporting")
     try:
         sentry_sdk.init(
