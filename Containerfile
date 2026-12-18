@@ -34,7 +34,10 @@ RUN scripts/install-toolchain.sh
 
 # Install dependencies via the shared build script.
 # See scripts/container-install.sh for detailed comments on each step.
-RUN scripts/container-install.sh
+#
+# Set the version in the environment to avoid the need for the .git directory.
+# See https://setuptools-scm.readthedocs.io/en/latest/config/
+RUN SETUPTOOLS_SCM_PRETEND_VERSION_FOR_OKP_MCP=${PSEUDO_VERSION} scripts/container-install.sh
 
 # Stage 2: Runtime - Hummingbird Python 3.12 distroless.
 FROM registry.access.redhat.com/hi/python:3.12@sha256:44210ee223a41f27b8ec2e57ce0a3ba4d630160519e2c5c2a7a7acbebd6fd7f2 AS runtime
