@@ -1,8 +1,8 @@
 --index-url https://pypi.org/simple/
 
-setuptools-rust==1.13.0 \
-    --hash=sha256:666439c4d90e968bb625bcf87ec0aa02b4f49e599d2f5dc255c633a04e8eca99 \
-    --hash=sha256:f2afcf4baeee689910ce49cfa8aad4e08cce72f417449bcc32891b8664fdc726
+setuptools-rust==1.14.0 \
+    --hash=sha256:506bcfa4431dfdc864b669e254c5573e309adce30802b2c41a736804d0450135 \
+    --hash=sha256:b5b593a58a716797b097e4a6097d1d202170327e38697721e2a335c826cbea51
 vcs-versioning==2.6.0 \
     --hash=sha256:22e9159288e2d8bca2fa6f6c31c34c9c66aec157f60e9e526f5d160d2516d60f \
     --hash=sha256:f8bebd1302ebc12e67ceb30fc7dd698ec969414b6fa43b30c3f14ac9b1e72c41
