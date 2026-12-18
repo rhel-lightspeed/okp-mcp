@@ -23,7 +23,7 @@ def main():
     print(f"Python {platform.python_version()}")
 
     install_packages()
-    result = subprocess.run(["hatch", "version"], check=True, capture_output=True, text=True)
+    result = subprocess.run(["hatch", "version"], check=True, capture_output=True, text=True)  # noqa: S607
     version = Version(result.stdout)
     pseudo_version = version.public
     base_version = version.base_version
