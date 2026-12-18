@@ -1,6 +1,8 @@
 # Stage 1: Builder - Hummingbird Python 3.12 builder (has bash, dnf5, pip).
 FROM registry.access.redhat.com/hi/python:3.12-builder@sha256:ad1d0d6e707e674b5c85c0f0e2523dda96eddd6a495058282b4cc943b99c850e AS builder
 
+ARG PSEUDO_VERSION=1.0.3.dev187
+
 # Builder defaults to non-root (UID 65532); root is needed to create /opt and
 # install packages. This stage is ephemeral — only the venv is copied out.
 USER 0
@@ -34,10 +36,18 @@ RUN scripts/install-toolchain.sh
 
 # Install dependencies via the shared build script.
 # See scripts/container-install.sh for detailed comments on each step.
-RUN scripts/container-install.sh
+#
+# Set the version in the environment to avoid the need for the .git directory.
+# See https://setuptools-scm.readthedocs.io/en/latest/config/
+RUN SETUPTOOLS_SCM_PRETEND_VERSION_FOR_OKP_MCP=${PSEUDO_VERSION} scripts/container-install.sh
 
 # Stage 2: Runtime - Hummingbird Python 3.12 distroless.
 FROM registry.access.redhat.com/hi/python:3.12@sha256:be291728805bda09bff8762c5ce3d8171005dd948045696288c14765679eb019 AS runtime
+
+ARG VERSION=1.0.3.dev187+g7c275d2be.d20261216
+ARG PSEUDO_VERSION=1.0.3.dev187
+ARG BASE_VERSION=1.0.3
+ARG LATEST=devel
 
 LABEL com.redhat.application=rhel-knowledge-bridge
 LABEL com.redhat.component=rhel-knowledge-bridge
@@ -48,8 +58,11 @@ LABEL io.k8s.display-name="RHEL Offline Knowledge Portal MCP server"
 LABEL io.openshift.tags="rhel,knowledge-portal,mcp"
 LABEL name="rhel-cla/rhel-knowledge-bridge-rhel10"
 LABEL cpe="cpe:/a:redhat:rhel_cla:1.0::el10"
-LABEL release="1.0"
-LABEL version=1.0
+LABEL release=${PSEUDO_VERSION}
+LABEL version=${VERSION}
+LABEL pseudo_version=${PSEUDO_VERSION}
+LABEL base_version=${BASEVERSION}
+LABEL latest=${LATEST}
 LABEL url="https://github.com/rhel-lightspeed/okp-mcp"
 LABEL vendor="Red Hat, Inc."
 LABEL summary="Red Hat Offline Knowledge Portal"

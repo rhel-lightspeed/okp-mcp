@@ -251,6 +251,9 @@ spec:
           value:
             - $(params.build-args[*])
             - COMMIT_SHA=$(tasks.clone-repository.results.commit)
+            - PSEUDO_VERSION=$(tasks.get-version.results.pseudo_version)
+            - BASE_VERSION=$(tasks.get-version.results.base_version)
+            - VERSION=$(tasks.get-version.results.version)
 
         - name: BUILD_ARGS_FILE
           value: $(params.build-args-file)

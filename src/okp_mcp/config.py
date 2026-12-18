@@ -113,6 +113,7 @@ class ServerConfig(BaseSettings):
         cli_prog_name="okp-mcp",
         cli_hide_none_type=True,
         cli_kebab_case=True,
+        cli_implicit_flags="toggle",
         # Only parse CLI args when running okp-mcp from the command line,
         # not when importing the module.
         cli_parse_args=sys.argv[0].endswith("okp-mcp"),
@@ -121,6 +122,10 @@ class ServerConfig(BaseSettings):
     transport: Transport = Field(
         default=Transport.streamable_http,
         description="Transport protocol",
+    )
+    version: bool = Field(
+        default=False,
+        description="Show version information",
     )
     host: str = Field(
         default="0.0.0.0",  # noqa: S104 — intentional for container networking
