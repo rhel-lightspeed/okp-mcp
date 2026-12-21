@@ -81,8 +81,9 @@ A second functional module, `tests/test_functional_document.py`, exercises the `
 
 ```text
 src/okp_mcp/
-  __init__.py    # entry point, main(), logging config, re-exports mcp
-  build_info.py  # Build-time metadata: git commit SHA + package version
+  __init__.py    # package metadata: __version__ + re-exports mcp
+  __main__.py    # CLI entry point, main(), logging config
+  build_info.py  # Build-time metadata: git commit SHA
   config.py      # ServerConfig (pydantic BaseSettings, MCP_* env vars)
   telemetry.py   # Optional GlitchTip/Sentry exception reporting setup
   server.py      # FastMCP instance (single `mcp` object), AppContext, lifespan
@@ -293,13 +294,13 @@ Adopting matrix strategies requires adding `matrix.params` blocks and adjusting 
 ## Boot Sequence
 
 ```text
-uv run okp-mcp [--transport ...] [--port ...]
-  → pyproject.toml: okp-mcp = "okp_mcp:main"
-  → __init__.py: main()
+okp-mcp [--transport ...] [--port ...]
+  → pyproject.toml: okp-mcp = "okp_mcp.__main__:main"
+  → __main__.py: main()
        ├─ CliApp.run(ServerConfig)     # parse CLI + MCP_* env vars
        ├─ _configure_logging()
        ├─ telemetry.initialize_error_reporting()  # no-op unless MCP_GLITCHTIP_DSN is set
-       ├─ log version + commit SHA     # build_info.py: COMMIT_SHA env var, then APP_ROOT/COMMIT_SHA file, then local `git rev-parse`
+       ├─ log version + commit SHA     # __version__ from distribution metadata; commit SHA from build_info.py
        └─ mcp.run(transport=...)       # start FastMCP server
             → server.py: _app_lifespan()
                 ├─ creates shared httpx.AsyncClient
@@ -311,7 +312,8 @@ uv run okp-mcp [--transport ...] [--port ...]
 ## Module Dependencies
 
 ```text
-__init__.py → build_info, config, metrics (side-effect import), request_id, server, telemetry, tools (side-effect import)
+__init__.py → importlib.metadata, server
+__main__.py → __version__, build_info, config, request_id, server, telemetry
 build_info.py → (standalone; reads COMMIT_SHA env var, APP_ROOT/COMMIT_SHA file, or local `git rev-parse`)
 tools/__init__.py → tools/search.py, tools/document.py, tools/run_code.py
 tools/search.py → config, metrics, portal, server

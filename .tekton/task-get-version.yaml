@@ -5,7 +5,7 @@ metadata:
   name: get-version
 
 spec:
-  description: Extract project version from pyproject.toml
+  description: Get version
   params:
     - name: source_artifact
       description: The Trusted Artifact URI pointing to the artifact with the application source code.
@@ -14,6 +14,15 @@ spec:
   results:
     - name: version
       description: Project version (also valid as a container tag)
+
+    - name: base_version
+      description: Version minus any suffixes.
+
+    - name: pseudo_version
+      description: Version minus git info.
+
+    - name: latest
+      description: Value for latest tag.
 
   volumes:
     - name: workdir
@@ -34,9 +43,18 @@ spec:
     - name: extract-version
       image: registry.redhat.io/ubi10/s2i-base:latest
       workingDir: /var/workdir/source
-      script: |
-        #!/usr/bin/env python3
-        import tomllib, pathlib
-        version = tomllib.loads(pathlib.Path("pyproject.toml").read_text())["project"]["version"]
-        pathlib.Path("$(results.version.path)").write_text(version)
-        print(f"version={version}")
+      env:
+        - name: VERSION_RESULT_PATH
+          value: $(results.version.path)
+
+        - name: PSEUDO_VERSION_RESULT_PATH
+          value: $(results.pseudo_version.path)
+
+        - name: BASE_VERSION_RESULT_PATH
+          value: $(results.base_version.path)
+
+        - name: LATEST_RESULT_PATH
+          value: $(results.latest.path)
+
+      command:
+        - scripts/get_version.py

@@ -1,12 +1,12 @@
 """Tests for GlitchTip/Sentry error reporting setup."""
 
-from unittest.mock import patch
-
 import pytest
 import sentry_sdk
 
 from pydantic import SecretStr
+from sentry_sdk.utils import BadDsn
 
+from okp_mcp import __version__
 from okp_mcp.config import ServerConfig
 from okp_mcp.telemetry import _before_send
 from okp_mcp.telemetry import initialize_error_reporting
@@ -19,40 +19,38 @@ from okp_mcp.telemetry import initialize_error_reporting
         pytest.param(SecretStr(""), id="empty"),
     ],
 )
-def test_initialize_error_reporting_skips_blank_or_missing_dsn(dsn_value):
+def test_initialize_error_reporting_skips_blank_or_missing_dsn(dsn_value, mocker):
     """Sentry is not initialized when the GlitchTip DSN is missing or empty."""
     config = ServerConfig(glitchtip_dsn=dsn_value)
 
-    with patch("okp_mcp.telemetry.sentry_sdk.init") as sentry_init:
-        initialize_error_reporting(config)
+    sentry_init = mocker.patch("okp_mcp.telemetry.sentry_sdk.init")
+    initialize_error_reporting(config)
 
     sentry_init.assert_not_called()
 
 
-def test_initialize_error_reporting_uses_configured_dsn():
+def test_initialize_error_reporting_uses_configured_dsn(mocker):
     """Sentry receives the configured GlitchTip DSN with sampling and before_send hook."""
     config = ServerConfig(glitchtip_dsn=SecretStr("https://glitchtip.example.com/1"))
 
-    with (
-        patch("okp_mcp.telemetry.get_commit_sha", return_value="abc123"),
-        patch("okp_mcp.telemetry.get_package_version", return_value="1.2.3"),
-        patch("okp_mcp.telemetry.sentry_sdk.init") as sentry_init,
-    ):
-        initialize_error_reporting(config)
+    mocker.patch("okp_mcp.telemetry.get_commit_sha", return_value="abc123")
+    sentry_init = mocker.patch("okp_mcp.telemetry.sentry_sdk.init")
+    initialize_error_reporting(config)
 
     sentry_init.assert_called_once_with(
         dsn="https://glitchtip.example.com/1",
-        release="okp-mcp@1.2.3+abc123",
+        release=f"okp-mcp@{__version__}+abc123",
         send_default_pii=False,
         traces_sample_rate=0.0,
         before_send=_before_send,
     )
 
 
-def test_initialize_error_reporting_handles_invalid_dsn(caplog):
+def test_initialize_error_reporting_handles_invalid_dsn(caplog, mocker):
     """Invalid GlitchTip DSNs do not block application startup."""
     config = ServerConfig(glitchtip_dsn=SecretStr("not-a-dsn"))
 
+    mocker.patch("okp_mcp.telemetry.sentry_sdk.init", side_effect=BadDsn("invalid DSN"))
     initialize_error_reporting(config)
 
     assert "GlitchTip DSN is invalid" in caplog.text

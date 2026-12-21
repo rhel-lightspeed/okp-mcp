@@ -66,7 +66,7 @@ def test_production_tools_registered():
         "tools = asyncio.run(okp_mcp.mcp._list_tools())\n"
         "print(','.join(sorted(t.name for t in tools)))\n"
     )
-    result = subprocess.run(  # noqa: S603 -- fixed literal probe, no untrusted input
+    result = subprocess.run(
         [sys.executable, "-c", probe],
         capture_output=True,
         text=True,

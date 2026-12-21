@@ -20,7 +20,7 @@ Run this whenever uv.lock or the build-system requirement changes, then
 commit the regenerated files. CI verifies they are in sync (see Makefile).
 """
 
-# ruff: noqa: S603 -- script runs hardcoded external tools found via PATH
+
 
 import shutil
 import subprocess
