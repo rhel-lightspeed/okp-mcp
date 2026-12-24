@@ -8,6 +8,7 @@ import respx
 
 from prometheus_client import REGISTRY
 
+from okp_mcp.config import ServerConfig
 from okp_mcp.formatting import EOL_PRODUCT_NAMES
 from okp_mcp.intent import apply_deprecation_boosts
 from okp_mcp.intent import apply_main_boosts
@@ -794,6 +795,14 @@ class TestDocsToChunksHighlights:
         hl = {doc.id: {"main_content": ["Content."]}}
         chunks = _docs_to_chunks(_make_solr_response([doc], hl), "test")
         assert chunks[0].online_source_url == "https://access.redhat.com/documentation/en-US/some/page"
+
+    def test_url_uses_configured_doc_base_url(self):
+        """A disconnected deployment's doc_base_url replaces access.redhat.com in result links."""
+        doc = _make_doc(view_uri="/documentation/en-US/some/page")
+        hl = {doc.id: {"main_content": ["Content."]}}
+        with patch("okp_mcp.portal.CONFIG", ServerConfig(doc_base_url="https://docs.example.com/")):
+            chunks = _docs_to_chunks(_make_solr_response([doc], hl), "test")
+        assert chunks[0].online_source_url == "https://docs.example.com/documentation/en-US/some/page"
 
     def test_document_kind_preserved(self):
         """documentKind from the Solr doc is carried to each chunk."""

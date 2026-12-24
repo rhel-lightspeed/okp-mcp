@@ -4,11 +4,16 @@ import logging
 import sys
 
 from enum import StrEnum
+from typing import Annotated
 from urllib.parse import urlsplit
 
+from pydantic import AfterValidator
 from pydantic import computed_field
 from pydantic import Field
+from pydantic import HttpUrl
 from pydantic import SecretStr
+from pydantic import TypeAdapter
+from pydantic import UrlConstraints
 from pydantic_settings import BaseSettings
 from pydantic_settings import SettingsConfigDict
 from starlette.middleware import Middleware as StarletteMiddleware
@@ -95,6 +100,33 @@ STOP_WORDS: frozenset[str] = frozenset(
 )
 
 
+ACCESS_REDHAT_HOST = "access.redhat.com"
+"""Host of the public portal whose paths OKP mirrors; get_document always accepts its links."""
+
+_URL_NO_TRAILING_SLASH = TypeAdapter(Annotated[HttpUrl, UrlConstraints(preserve_empty_path=True)])
+
+
+def _validate_url_parts(value: HttpUrl) -> HttpUrl:
+    """Reject a query or fragment and drop a trailing slash from the path.
+
+    Paths from Solr already start with ``/``, so a trailing slash here would put
+    ``//`` in every link, and a query or fragment would be glued into the middle.
+    """
+    if value.query or value.fragment:
+        raise ValueError("doc_base_url must not contain a query string or fragment")
+    if value.path and value.path.endswith("/"):
+        return _URL_NO_TRAILING_SLASH.validate_python(str(value).rstrip("/"))
+    return value
+
+
+DocsURL = Annotated[
+    HttpUrl,
+    UrlConstraints(preserve_empty_path=True),
+    AfterValidator(_validate_url_parts),
+]
+"""An absolute http(s) URL with no query, fragment or trailing slash, used as a link base."""
+
+
 class Transport(StrEnum):
     http = "http"
     sse = "sse"
@@ -144,6 +176,14 @@ class ServerConfig(BaseSettings):
         "get_document outlines. Defaults to the solr_url host on port 8080, which is where the "
         "OKP appliance serves it. Set to a bare '-' to disable the lookup and fall back to a "
         "title-only outline.",
+    )
+    doc_base_url: DocsURL = Field(
+        default=TypeAdapter(DocsURL).validate_python(f"https://{ACCESS_REDHAT_HOST}"),
+        description="Scheme and host prepended to document paths in the links tools return. "
+        "Disconnected deployments set this to their OKP web server (for example "
+        "https://docs.example.com) so the links open locally; OKP serves every document at the "
+        "same path as access.redhat.com. get_document accepts links on this host as well as on "
+        "access.redhat.com.",
     )
     max_response_chars: int = Field(
         default=30_000,

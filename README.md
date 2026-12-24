@@ -38,6 +38,7 @@ Settings come from CLI arguments and `MCP_*` environment variables. CLI args tak
 | `--port` | `MCP_PORT` | `8000` | Bind port for HTTP transports |
 | `--log-level` | `MCP_LOG_LEVEL` | `INFO` | Python log level |
 | `--solr-url` | `MCP_SOLR_URL` | `http://localhost:8983` | Base URL of the Solr instance |
+| `--doc-base-url` | `MCP_DOC_BASE_URL` | `https://access.redhat.com` | Scheme and host put in front of document links. Disconnected deployments set it to their OKP web server so links open locally |
 | `--glitchtip-dsn` | `MCP_GLITCHTIP_DSN` | unset | Optional GlitchTip/Sentry DSN for exception reporting |
 
 Run `okp-mcp --help` for the full list.

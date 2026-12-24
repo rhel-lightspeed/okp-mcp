@@ -651,3 +651,34 @@ def test_place_passages_preserves_order():
     outline = parse_document(_PASSAGE_HTML)
     second = "Admission plugins process resource requests to the control plane API"
     assert _texts(_place_passages([_PROSE, _TOC, second], outline)) == [_PROSE, second]
+
+
+# ---------------------------------------------------------------------------
+# doc_base_url: links on a disconnected deployment's own OKP server
+# ---------------------------------------------------------------------------
+
+
+def test_format_metadata_uses_configured_doc_base_url():
+    """The document header links to doc_base_url instead of access.redhat.com."""
+    doc = _make_doc()
+    with patch("okp_mcp.tools.document.CONFIG", ServerConfig(doc_base_url="https://docs.example.com")):
+        result = _format_metadata(doc)
+    assert "URL: https://docs.example.com/documentation/en-US/test" in result
+    assert "access.redhat.com" not in result
+
+
+def test_documentation_nudge_outline_links_use_configured_doc_base_url():
+    """The section outline's link guidance is built on doc_base_url too."""
+    doc = _make_doc(kind="documentation")
+    with patch("okp_mcp.tools.document.CONFIG", ServerConfig(doc_base_url="https://docs.example.com")):
+        result = _format_document_content(
+            doc,
+            _make_data(),
+            doc.view_uri,
+            query="",
+            max_chars=30_000,
+            current_result="",
+            outline=parse_document(_PASSAGE_HTML),
+        )
+    assert "https://docs.example.com/documentation/en-US/test#" in result
+    assert "access.redhat.com" not in result
