@@ -60,13 +60,13 @@ arches:
     name: gcc-c++
     evr: 16.2.1-3.3.hum1
     sourcerpm: gcc-16.2.1-3.3.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/g/glibc-devel-2.43-10.hum1.aarch64.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/g/glibc-devel-2.43-10.1.hum1.aarch64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 670213
-    checksum: sha256:cb0fe4d619fb87e8d8324936033b5a59a6182d0c123c152f5747cd60a83ba47a
+    size: 670192
+    checksum: sha256:824b0d26c6534229ed00901c263acec40399939d00e9257d11cd522aa4e74612
     name: glibc-devel
-    evr: 2.43-10.hum1
-    sourcerpm: glibc-2.43-10.hum1.src.rpm
+    evr: 2.43-10.1.hum1
+    sourcerpm: glibc-2.43-10.1.hum1.src.rpm
   - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/g/gmp-6.3.0-6.1.hum1.aarch64.rpm
     repoid: public-hummingbird-x86_64-rpms
     size: 284089
@@ -81,13 +81,13 @@ arches:
     name: jansson
     evr: 2.14-5.1.hum1
     sourcerpm: jansson-2.14-5.1.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/k/kernel-headers-7.3.0-65.hum1.aarch64.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/k/kernel-headers-7.4.0-59.hum1.aarch64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 1884694
-    checksum: sha256:8a842865213a479203259a67e04bd948a2cb6df75dcf6af9357501a94bc0b25e
+    size: 1897380
+    checksum: sha256:83d0f3399dc28232e8f14990f2615bd6f764cc1226d1ae6f9fc9a9409b146b51
     name: kernel-headers
-    evr: 7.3.0-65.hum1
-    sourcerpm: kernel-headers-7.3.0-65.hum1.src.rpm
+    evr: 7.4.0-59.hum1
+    sourcerpm: kernel-headers-7.4.0-59.hum1.src.rpm
   - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/l/libasan-16.2.1-3.3.hum1.aarch64.rpm
     repoid: public-hummingbird-x86_64-rpms
     size: 538145
@@ -116,13 +116,13 @@ arches:
     name: libffi-devel
     evr: 3.8.0-1.1.hum1
     sourcerpm: libffi-3.8.0-1.1.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/l/libgit2_1.9-1.9.8-0.1.hum1.aarch64.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/l/libgit2_1.9-1.9.8-1.hum1.aarch64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 581452
-    checksum: sha256:523f62d61d47c3725afa656439f6e005024ce450dfbfc70345385acd8eaa5c1f
+    size: 581710
+    checksum: sha256:001f423701f9290efe20f3b2a5025cddb3fceb9f27c2b4556f3d94bcfaa22f67
     name: libgit2_1.9
-    evr: 1.9.8-0.1.hum1
-    sourcerpm: libgit2_1.9-1.9.8-0.1.hum1.src.rpm
+    evr: 1.9.8-1.hum1
+    sourcerpm: libgit2_1.9-1.9.8-1.hum1.src.rpm
   - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/l/libmpc-1.4.1-2.1.hum1.aarch64.rpm
     repoid: public-hummingbird-x86_64-rpms
     size: 81882
@@ -200,13 +200,13 @@ arches:
     name: mpfr
     evr: 4.2.2-4.1.hum1
     sourcerpm: mpfr-4.2.2-4.1.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/o/openssl-devel-3.5.10-0.1.hum1.aarch64.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/o/openssl-devel-3.5.10-0.2.hum1.aarch64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 4561484
-    checksum: sha256:1abc92fad51f516ca068479181128b856e5f96bcd93817ec5e957da66a496823
+    size: 4561372
+    checksum: sha256:5a4ff0f09f4fa53660d0ddbacdd3b2d926ed1135499872cffbdf76a3c27d41fe
     name: openssl-devel
-    evr: 1:3.5.10-0.1.hum1
-    sourcerpm: openssl-3.5.10-0.1.hum1.src.rpm
+    evr: 1:3.5.10-0.2.hum1
+    sourcerpm: openssl-3.5.10-0.2.hum1.src.rpm
   - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/p/pkgconf-2.5.1-2.1.hum1.aarch64.rpm
     repoid: public-hummingbird-x86_64-rpms
     size: 56906
@@ -309,13 +309,13 @@ arches:
     name: gcc-c++
     evr: 16.2.1-3.3.hum1
     sourcerpm: gcc-16.2.1-3.3.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/g/glibc-devel-2.43-10.hum1.x86_64.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/g/glibc-devel-2.43-10.1.hum1.x86_64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 678568
-    checksum: sha256:2084edf961047b85ed508fbff94bac899d1983a49383b41c8cccd990ee74d90b
+    size: 678540
+    checksum: sha256:aae21f0392ca1cd4de322084c5a34e187ded259f2771a1913316ad59d03e9223
     name: glibc-devel
-    evr: 2.43-10.hum1
-    sourcerpm: glibc-2.43-10.hum1.src.rpm
+    evr: 2.43-10.1.hum1
+    sourcerpm: glibc-2.43-10.1.hum1.src.rpm
   - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/g/gmp-6.3.0-6.1.hum1.x86_64.rpm
     repoid: public-hummingbird-x86_64-rpms
     size: 336393
@@ -330,13 +330,13 @@ arches:
     name: jansson
     evr: 2.14-5.1.hum1
     sourcerpm: jansson-2.14-5.1.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/k/kernel-headers-7.3.0-65.hum1.x86_64.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/k/kernel-headers-7.4.0-59.hum1.x86_64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 1922779
-    checksum: sha256:3f0b6ccd52d95f876c615c0d571c23fd32f780b61ef29de51b0b20281a19ddec
+    size: 1939417
+    checksum: sha256:64cd39b7804d9040e1c2bc96607d79a0088d6a69af7ccc6320a12c0e01b20cc0
     name: kernel-headers
-    evr: 7.3.0-65.hum1
-    sourcerpm: kernel-headers-7.3.0-65.hum1.src.rpm
+    evr: 7.4.0-59.hum1
+    sourcerpm: kernel-headers-7.4.0-59.hum1.src.rpm
   - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/l/libatomic-16.2.1-3.3.hum1.x86_64.rpm
     repoid: public-hummingbird-x86_64-rpms
     size: 66630
@@ -358,13 +358,13 @@ arches:
     name: libffi-devel
     evr: 3.8.0-1.1.hum1
     sourcerpm: libffi-3.8.0-1.1.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/l/libgit2_1.9-1.9.8-0.1.hum1.x86_64.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/l/libgit2_1.9-1.9.8-1.hum1.x86_64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 640621
-    checksum: sha256:d2e5efa965040bfe1a549067a4f2a1482f0e95c9cdd44dd4e1904d66afce7883
+    size: 640639
+    checksum: sha256:ade0ef7259cfc76b8bc640a8db6814f3065ff26e610f1becef14424418f598b6
     name: libgit2_1.9
-    evr: 1.9.8-0.1.hum1
-    sourcerpm: libgit2_1.9-1.9.8-0.1.hum1.src.rpm
+    evr: 1.9.8-1.hum1
+    sourcerpm: libgit2_1.9-1.9.8-1.hum1.src.rpm
   - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/l/libmpc-1.4.1-2.1.hum1.x86_64.rpm
     repoid: public-hummingbird-x86_64-rpms
     size: 83783
@@ -435,13 +435,13 @@ arches:
     name: mpfr
     evr: 4.2.2-4.1.hum1
     sourcerpm: mpfr-4.2.2-4.1.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/o/openssl-devel-3.5.10-0.1.hum1.x86_64.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/o/openssl-devel-3.5.10-0.2.hum1.x86_64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 4562483
-    checksum: sha256:55d2343c82e6a3c9f93f34ce051a1f9fbec1865253f7f53a461f9528b71c440d
+    size: 4562379
+    checksum: sha256:653247778e9873d188edfe0ec5a237856f604749e1dd9ab406f9d53651ef6fc6
     name: openssl-devel
-    evr: 1:3.5.10-0.1.hum1
-    sourcerpm: openssl-3.5.10-0.1.hum1.src.rpm
+    evr: 1:3.5.10-0.2.hum1
+    sourcerpm: openssl-3.5.10-0.2.hum1.src.rpm
   - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/p/pkgconf-2.5.1-2.1.hum1.x86_64.rpm
     repoid: public-hummingbird-x86_64-rpms
     size: 57459
