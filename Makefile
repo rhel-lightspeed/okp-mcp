@@ -1,12 +1,12 @@
-# Determine container runtime, preferring Docker on macOS
+# Determine container runtime, preferring Container then Docker on macOS
 OS = $(shell uname)
 CONTAINER_RUNTIMES = podman docker
 ifeq ($(OS), Darwin)
-	CONTAINER_RUNTIMES = docker podman
+	CONTAINER_RUNTIMES = container docker podman
 endif
 
 CONTAINER_RUNTIME ?= $(shell type -P $(CONTAINER_RUNTIMES) | head -n 1)
-RLP_VERSION = 0.30.1
+RLP_VERSION = 0.31.0
 RLP_IMAGE ?= rpm-lockfile-prototype:$(RLP_VERSION)
 BUILDER ?= $(shell awk '/^FROM /{print $$2; exit}' Containerfile)
 
@@ -69,12 +69,18 @@ hermeto-prefetch:
 	  --source . --output ./.hermeto-out \
 	  '[{"type": "pip", "path": ".", "requirements_files": [".konflux/requirements.txt"], "requirements_build_files": [".konflux/hermeto/build.txt", ".konflux/hermeto/build-pypi.txt"]}, {"type": "rpm", "path": "."}]'
 
+hermeto-generate-env:
+	@$(CONTAINER_RUNTIME) run --rm \
+	  -v "$$(pwd):$$(pwd):z" \
+	  -w "$$(pwd)" \
+	  $(HERMETO_IMAGE) generate-env ./.hermeto-out -o ./.hermeto-out/prefetch.env --for-output-dir /prefetch/
+
 hermeto-clean:
 	rm -rf .hermeto-out/
 
 rpm-lockfile-prototype-image:
 	@curl -s https://raw.githubusercontent.com/konflux-ci/rpm-lockfile-prototype/refs/tags/v$(RLP_VERSION)/Containerfile \
-	| $(CONTAINER_RUNTIME) build -t rpm-lockfile-prototype:$(RLP_VERSION) -
+	| $(CONTAINER_RUNTIME) build -t rpm-lockfile-prototype:$(RLP_VERSION) -f - .
 
 # Regenerate rpms.lock.yaml from rpms.in.yaml against the builder image.
 # Resolves the build-toolchain RPM tree for every target arch so Hermeto can
