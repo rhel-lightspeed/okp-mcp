@@ -1,5 +1,5 @@
 # Stage 1: Builder - Hummingbird Python 3.12 builder (has bash, dnf5, pip).
-FROM registry.access.redhat.com/hi/python:3.12-builder@sha256:c63fea8785bd6345c2dbb764a978d9d5f8dd0f81b29d945e6fac01a990ba3dec AS builder
+FROM registry.access.redhat.com/hi/python:3.12-builder@sha256:8edc3782378ab532387d03d26aba80420db1b43710d315b361b248703748e08d AS builder
 
 # Builder defaults to non-root (UID 65532); root is needed to create /opt and
 # install packages. This stage is ephemeral — only the venv is copied out.
