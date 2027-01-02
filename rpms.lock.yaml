@@ -11,13 +11,13 @@ arches:
     name: binutils
     evr: 2.46.1-1.4.hum1
     sourcerpm: binutils-2.46.1-1.4.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/c/cargo-1.100.1-1.hum1.aarch64.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/c/cargo-1.101.0-0.1.hum1.aarch64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 7639729
-    checksum: sha256:0f5dc5208a112cb9300730736a3207f60a7ae1ad52b3af95d82b6cea47e37ffc
+    size: 7471078
+    checksum: sha256:fb88347a429abbef5086106a175b4517c6c04405eeceb6a859f48d6a36b8805d
     name: cargo
-    evr: 1.100.1-1.hum1
-    sourcerpm: rust-1.100.1-1.hum1.src.rpm
+    evr: 1.101.0-0.1.hum1
+    sourcerpm: rust-1.101.0-0.1.hum1.src.rpm
   - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/c/cpp-16.2.1-3.3.hum1.aarch64.rpm
     repoid: public-hummingbird-x86_64-rpms
     size: 14031382
@@ -235,20 +235,20 @@ arches:
     name: python3.12-devel
     evr: 3.12.16-2.5.hum1
     sourcerpm: python3.12-3.12.16-2.5.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/r/rust-1.100.1-1.hum1.aarch64.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/r/rust-1.101.0-0.1.hum1.aarch64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 31258605
-    checksum: sha256:f66467b9911b54e9f92ad105ed7e3784faed0b3ba1512e79fb00cd144e5d946a
+    size: 31150688
+    checksum: sha256:194dc7b84f2697cfa446e795aa12816744ea0c399ae2898ab1f9f3a140dc3a45
     name: rust
-    evr: 1.100.1-1.hum1
-    sourcerpm: rust-1.100.1-1.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/r/rust-std-static-1.100.1-1.hum1.aarch64.rpm
+    evr: 1.101.0-0.1.hum1
+    sourcerpm: rust-1.101.0-0.1.hum1.src.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/aarch64/Packages/r/rust-std-static-1.101.0-0.1.hum1.aarch64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 42775429
-    checksum: sha256:52f9d0253b68535d927f533c54d394eb948207f8e81bbdc284932a1eb45ec1b9
+    size: 43769755
+    checksum: sha256:470c342b4b7550ba7aa2b8587b04552df967766aace2d6b0de4abd6bc9bcf668
     name: rust-std-static
-    evr: 1.100.1-1.hum1
-    sourcerpm: rust-1.100.1-1.hum1.src.rpm
+    evr: 1.101.0-0.1.hum1
+    sourcerpm: rust-1.101.0-0.1.hum1.src.rpm
   source: []
   module_metadata: []
 - arch: x86_64
@@ -260,13 +260,13 @@ arches:
     name: binutils
     evr: 2.46.1-1.4.hum1
     sourcerpm: binutils-2.46.1-1.4.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/c/cargo-1.100.1-1.hum1.x86_64.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/c/cargo-1.101.0-0.1.hum1.x86_64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 8223161
-    checksum: sha256:3c30ef4acd2275f07dac60d716f53eb23013786b7aabeccb6fdff50fbd8c02b9
+    size: 8033804
+    checksum: sha256:359122efbf5fc7833077d3647c51a3b5f73fe7cbf87727829986d06e12f8cfab
     name: cargo
-    evr: 1.100.1-1.hum1
-    sourcerpm: rust-1.100.1-1.hum1.src.rpm
+    evr: 1.101.0-0.1.hum1
+    sourcerpm: rust-1.101.0-0.1.hum1.src.rpm
   - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/c/cpp-16.2.1-3.3.hum1.x86_64.rpm
     repoid: public-hummingbird-x86_64-rpms
     size: 15378548
@@ -470,19 +470,19 @@ arches:
     name: python3.12-devel
     evr: 3.12.16-2.5.hum1
     sourcerpm: python3.12-3.12.16-2.5.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/r/rust-1.100.1-1.hum1.x86_64.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/r/rust-1.101.0-0.1.hum1.x86_64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 33459530
-    checksum: sha256:5b7db9d64282e7c68bacc46a14447dc075890948101caa4db9b9da145cfea35c
+    size: 33284979
+    checksum: sha256:7ba2a488e917cb286a0a04499318af5655e868f05bd0c1a599c2f8264a92e603
     name: rust
-    evr: 1.100.1-1.hum1
-    sourcerpm: rust-1.100.1-1.hum1.src.rpm
-  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/r/rust-std-static-1.100.1-1.hum1.x86_64.rpm
+    evr: 1.101.0-0.1.hum1
+    sourcerpm: rust-1.101.0-0.1.hum1.src.rpm
+  - url: https://console.redhat.com/api/pulp-content/public-hummingbird/x86_64/Packages/r/rust-std-static-1.101.0-0.1.hum1.x86_64.rpm
     repoid: public-hummingbird-x86_64-rpms
-    size: 42670928
-    checksum: sha256:ac170ce590f8d67530af91dd8a84bcaa4509e497e4a6f130c09f9a23f0f87337
+    size: 43405910
+    checksum: sha256:9d9f11d40a20b988f5b860b3af5a276aad5b3276f423a965c1e764b324f8b3ba
     name: rust-std-static
-    evr: 1.100.1-1.hum1
-    sourcerpm: rust-1.100.1-1.hum1.src.rpm
+    evr: 1.101.0-0.1.hum1
+    sourcerpm: rust-1.101.0-0.1.hum1.src.rpm
   source: []
   module_metadata: []
